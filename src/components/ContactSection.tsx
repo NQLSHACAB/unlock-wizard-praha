@@ -2,20 +2,38 @@ import { motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
 import { MapPin, Send } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
 export const ContactSection = () => {
   const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSending(true);
-    setTimeout(() => {
-      setSending(false);
+
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const device = formData.get("device") as string;
+    const message = formData.get("message") as string;
+
+    try {
+      const { data, error } = await supabase.functions.invoke("send-contact-email", {
+        body: { name, email, device, message },
+      });
+
+      if (error) throw error;
+
       toast.success("Zpráva odeslána! Ozveme se vám co nejdříve.");
       (e.target as HTMLFormElement).reset();
-    }, 1000);
+    } catch (err) {
+      console.error("Error sending message:", err);
+      toast.error("Nepodařilo se odeslat zprávu. Zkuste to prosím znovu.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -69,12 +87,14 @@ export const ContactSection = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <input
                 type="text"
+                name="name"
                 required
                 placeholder="Jméno"
                 className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors duration-300 font-body text-sm"
               />
               <input
                 type="email"
+                name="email"
                 required
                 placeholder="E-mail"
                 className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors duration-300 font-body text-sm"
@@ -82,10 +102,12 @@ export const ContactSection = () => {
             </div>
             <input
               type="text"
+              name="device"
               placeholder="Model zařízení (volitelné)"
               className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors duration-300 font-body text-sm"
             />
             <textarea
+              name="message"
               required
               rows={5}
               placeholder="Popište váš problém..."
