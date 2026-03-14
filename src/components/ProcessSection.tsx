@@ -7,7 +7,7 @@ const steps = [
   { num: "04", title: "Hotovo", desc: "Zařízení je připraveno k dalšímu používání." },
 ];
 
-const ease = [0.2, 0.8, 0.2, 1];
+const ease = [0.2, 0.8, 0.2, 1] as const;
 
 export const ProcessSection = () => (
   <section className="py-24 px-6">

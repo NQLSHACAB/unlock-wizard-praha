@@ -8,7 +8,7 @@ const reasons = [
   { icon: UserCheck, title: "Profesionální přístup", desc: "Férové ceny a transparentní komunikace." },
 ];
 
-const ease = [0.2, 0.8, 0.2, 1];
+const ease = [0.2, 0.8, 0.2, 1] as const;
 
 export const WhyUsSection = () => (
   <section className="py-24 px-6 bg-secondary/30">

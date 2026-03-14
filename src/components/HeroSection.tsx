@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const ease = [0.2, 0.8, 0.2, 1];
+const ease = [0.2, 0.8, 0.2, 1] as const;
 
 export const HeroSection = () => (
   <section className="relative min-h-svh flex flex-col justify-center px-6 py-24 overflow-hidden bg-grid">

@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { MapPin, Send } from "lucide-react";
 import { toast } from "sonner";
 
-const ease = [0.2, 0.8, 0.2, 1];
+const ease = [0.2, 0.8, 0.2, 1] as const;
 
 export const ContactSection = () => {
   const [sending, setSending] = useState(false);

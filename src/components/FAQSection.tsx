@@ -29,7 +29,7 @@ const faqs = [
   },
 ];
 
-const ease = [0.2, 0.8, 0.2, 1];
+const ease = [0.2, 0.8, 0.2, 1] as const;
 
 export const FAQSection = () => (
   <section className="py-24 px-6 bg-secondary/30">

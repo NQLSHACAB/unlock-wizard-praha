@@ -7,7 +7,7 @@ const prices = [
   { service: "Instalace Windows", price: "500 Kč", desc: "Čistá instalace operačního systému" },
 ];
 
-const ease = [0.2, 0.8, 0.2, 1];
+const ease = [0.2, 0.8, 0.2, 1] as const;
 
 export const PricingSection = () => (
   <section id="cenik" className="py-24 px-6">
